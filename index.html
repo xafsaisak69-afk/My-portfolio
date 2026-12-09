@@ -1,0 +1,823 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hafsa | Computer Science Graduate & UI/UX Designer</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- AOS (Animate On Scroll) Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Config for Custom Fonts & Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#090D16',
+                        cardBg: '#111827',
+                        accentPrimary: '#6366F1', // Indigo
+                        accentSecondary: '#EC4899', // Pink
+                        accentCyan: '#06B6D4', // Cyan
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS3 Animations & Effects -->
+    <style>
+        body {
+            background-color: #090D16;
+            color: #F3F4F6;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090D16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #374151;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6366F1;
+        }
+
+        /* Glassmorphism Effect */
+        .glass {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Animated Gradient Text */
+        .gradient-text {
+            background: linear-gradient(90deg, #6366F1, #EC4899, #06B6D4, #6366F1);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientFlow 6s ease infinite;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Animation for Illustrations */
+        .float-slow {
+            animation: float 6s ease-in-out infinite;
+        }
+        .float-fast {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-18px); }
+        }
+
+        /* Glowing Background Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            opacity: 0.4;
+        }
+
+        /* Custom Cursor Glow */
+        #cursor-glow {
+            pointer-events: none;
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+            transition: opacity 0.3s ease;
+        }
+
+        /* 3D Card Hover Tilt Effect */
+        .tilt-card {
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+        }
+        .tilt-card:hover {
+            box-shadow: 0 20px 40px -15px rgba(99, 102, 241, 0.3);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Mouse Follower Glow -->
+    <div id="cursor-glow" class="hidden md:block"></div>
+
+    <!-- Ambient Background Orbs -->
+    <div class="orb bg-indigo-600 w-96 h-96 top-10 left-10"></div>
+    <div class="orb bg-pink-600 w-96 h-96 top-[40%] right-10"></div>
+    <div class="orb bg-cyan-600 w-96 h-96 bottom-10 left-1/3"></div>
+
+    <!-- NAVIGATION BAR -->
+    <header class="fixed w-full top-0 z-50 glass transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="font-display text-2xl font-bold tracking-tight flex items-center gap-2">
+                <span class="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-500 to-pink-500 flex items-center justify-center text-white text-lg">H</span>
+                <span>Hafsa<span class="text-indigo-500">.</span></span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                <a href="#home" class="hover:text-white transition"> Home</a>
+                <a href="#about" class="hover:text-white transition"> About Me</a>
+                <a href="#skills" class="hover:text-white transition"> Skills</a>
+                <a href="#projects" class="hover:text-white transition"> Projects</a>
+                <a href="#education" class="hover:text-white transition"> Education</a>
+                <a href="#achievements" class="hover:text-white transition"> Achievements</a>
+                <a href="#contact" class="px-5 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition shadow-lg shadow-indigo-500/30"> Contact</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-white text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-gray-800 px-6 py-4 flex flex-col gap-4 text-sm">
+            <a href="#home" class="hover:text-indigo-400"> Home</a>
+            <a href="#about" class="hover:text-indigo-400"> About Me</a>
+            <a href="#skills" class="hover:text-indigo-400"> Skills</a>
+            <a href="#projects" class="hover:text-indigo-400"> Projects</a>
+            <a href="#education" class="hover:text-indigo-400"> Education</a>
+            <a href="#achievements" class="hover:text-indigo-400"> Achievements</a>
+            <a href="#contact" class="text-indigo-400 font-semibold"> Contact</a>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- 01. HOME SECTION                           -->
+    <!-- ========================================== -->
+    <section id="home" class="min-h-screen flex items-center pt-28 pb-16 px-6 relative">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Left Text Content -->
+            <div class="lg:col-span-7 space-y-6" data-aos="fade-right" data-aos-duration="1000">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-xs font-semibold text-indigo-300 border border-indigo-500/30">
+                    <span class="w-2 h-2 rounded-full bg-green-400 animate-ping"></span>
+                    Welcome to my personal portfolio
+                </div>
+
+                <h1 class="font-display text-4xl sm:text-6xl font-bold leading-tight">
+                    Hello, I'm <span class="gradient-text">Hafsa</span>.
+                </h1>
+
+                <h2 class="text-xl sm:text-2xl font-medium text-gray-300">
+                    A <span class="text-white font-semibold" id="typewriter"></span><span class="animate-pulse text-indigo-400">|</span>
+                </h2>
+
+                <p class="text-gray-400 text-base sm:text-lg leading-relaxed max-w-2xl">
+                    A Computer Science graduate passionate about technology, creativity, continuous learning, and personal development. I enjoy exploring new ideas, solving problems, and developing skills that create meaningful opportunities and impact.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-4 pt-4">
+                    <a href="#projects" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white font-semibold shadow-lg shadow-indigo-500/25 transition transform hover:-translate-y-1">
+                        Explore My Work <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                    <a href="#contact" class="px-7 py-3.5 rounded-xl glass hover:bg-gray-800 text-white font-semibold transition">
+                        Let's Connect
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Custom SVG Illustration & Graphic Visual -->
+            <div class="lg:col-span-5 relative flex justify-center" data-aos="fade-left" data-aos-duration="1000">
+                <div class="relative w-full max-w-md">
+                    <!-- Floating UI/UX Badges -->
+                    <div class="absolute -top-6 -left-6 glass px-4 py-3 rounded-2xl flex items-center gap-3 z-20 float-fast shadow-xl">
+                        <div class="w-10 h-10 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center text-lg">
+                            <i class="fas fa-pen-nib"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400">Design Focus</p>
+                            <p class="text-sm font-bold text-white">UI/UX & Graphics</p>
+                        </div>
+                    </div>
+
+                    <div class="absolute -bottom-6 -right-4 glass px-4 py-3 rounded-2xl flex items-center gap-3 z-20 float-slow shadow-xl">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-lg">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400">Background</p>
+                            <p class="text-sm font-bold text-white">Computer Science</p>
+                        </div>
+                    </div>
+
+                    <!-- Custom Vector Illustration Card -->
+                    <div class="glass p-6 rounded-3xl border border-indigo-500/20 relative overflow-hidden float-slow">
+                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80" alt="Abstract 3D Graphic Design Art" class="w-full h-80 object-cover rounded-2xl opacity-90">
+                        
+                        <!-- Overlay Custom SVG Illustration -->
+                        <div class="mt-4 flex items-center justify-between">
+                            <div>
+                                <p class="font-display font-bold text-lg text-white">Creative Technologist</p>
+                                <p class="text-xs text-gray-400">Bridging Logic & Visual Aesthetics</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-semibold">Portfolio '26</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 02. ABOUT ME SECTION                       -->
+    <!-- ========================================== -->
+    <section id="about" class="py-24 px-6 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                
+                <!-- Left Graphic Design Illustration -->
+                <div class="w-full md:w-5/12" data-aos="zoom-in">
+                    <div class="relative rounded-3xl overflow-hidden glass p-4 border border-gray-800">
+                        <!-- Custom SVG Vector Graphic Illustration -->
+                        <svg viewBox="0 0 400 400" class="w-full h-auto rounded-2xl bg-[#0F172A]">
+                            <defs>
+                                <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#6366F1;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#EC4899;stop-opacity:1" />
+                                </linearGradient>
+                                <linearGradient id="grad2" x1="0%" y1="100%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#06B6D4;stop-opacity:0.8" />
+                                    <stop offset="100%" style="stop-color:#6366F1;stop-opacity:0.2" />
+                                </linearGradient>
+                            </defs>
+                            <circle cx="200" cy="200" r="140" fill="url(#grad2)" />
+                            <rect x="90" y="100" width="220" height="150" rx="16" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+                            <circle cx="115" cy="120" r="5" fill="#EF4444"/>
+                            <circle cx="132" cy="120" r="5" fill="#F59E0B"/>
+                            <circle cx="149" cy="120" r="5" fill="#10B981"/>
+                            <rect x="115" y="145" width="90" height="12" rx="6" fill="url(#grad1)"/>
+                            <rect x="115" y="170" width="160" height="8" rx="4" fill="#475569"/>
+                            <rect x="115" y="188" width="130" height="8" rx="4" fill="#475569"/>
+                            <rect x="115" y="212" width="70" height="22" rx="6" fill="#6366F1"/>
+                            <!-- Floating UI Elements -->
+                            <rect x="230" y="210" width="110" height="80" rx="12" fill="#0F172A" stroke="#EC4899" stroke-width="2"/>
+                            <circle cx="285" cy="240" r="16" fill="url(#grad1)"/>
+                            <rect x="255" y="268" width="60" height="6" rx="3" fill="#94A3B8"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Right Content -->
+                <div class="w-full md:w-7/12 space-y-6" data-aos="fade-up">
+                    <span class="text-indigo-400 font-display font-bold tracking-wider uppercase text-sm">About Me</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">
+                        Combining Computer Science Logic with Creative Vision
+                    </h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        As a Computer Science graduate, I have built a strong foundation in software principles, databases, and digital systems. Beyond writing clean code, I am deeply fascinated by how <strong class="text-white">technology and business</strong> intersect to solve real-world problems and empower organizations.
+                    </p>
+                    <p class="text-gray-400 leading-relaxed">
+                        I am committed to <strong class="text-white">continuous learning</strong>—constantly sharpening my skills in UI/UX design, web technologies, and structured problem-solving. My long-term ambition is to grow into a versatile technology professional and product thinker who builds intuitive, user-centered solutions that deliver lasting value.
+                    </p>
+
+                    <!-- 4 Core Pillars Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                        <div class="glass p-4 rounded-2xl border-l-4 border-indigo-500">
+                            <h4 class="font-bold text-white text-sm">Educational Background</h4>
+                            <p class="text-xs text-gray-400 mt-1">B.Sc. in Computer Science with a focus on software & systems.</p>
+                        </div>
+                        <div class="glass p-4 rounded-2xl border-l-4 border-pink-500">
+                            <h4 class="font-bold text-white text-sm">Tech & Business Synergy</h4>
+                            <p class="text-xs text-gray-400 mt-1">Interested in digital transformation, strategy, and user impact.</p>
+                        </div>
+                        <div class="glass p-4 rounded-2xl border-l-4 border-cyan-500">
+                            <h4 class="font-bold text-white text-sm">Continuous Learning</h4>
+                            <p class="text-xs text-gray-400 mt-1">Always exploring modern UI/UX trends, web tools, and workflows.</p>
+                        </div>
+                        <div class="glass p-4 rounded-2xl border-l-4 border-emerald-500">
+                            <h4 class="font-bold text-white text-sm">Long-Term Ambition</h4>
+                            <p class="text-xs text-gray-400 mt-1">Creating meaningful, scalable products that improve everyday life.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 03. SKILLS SECTION (SHADCN GRID STYLE)     -->
+    <!-- ========================================== -->
+    <section id="skills" class="py-24 px-6 bg-[#0B101D]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up">
+                <span class="text-indigo-400 font-display font-bold tracking-wider uppercase text-sm">Capabilities & Toolkit</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">My Core Skills</h2>
+                <p class="text-gray-400 mt-3 text-sm sm:text-base">A balanced combination of technical proficiency, workplace software mastery, and interpersonal strengths.</p>
+            </div>
+
+            <!-- 4-Category Bento Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Category 1: Technical -->
+                <div class="glass p-6 rounded-2xl border border-gray-800 hover:border-indigo-500/50 transition tilt-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-xl mb-5">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-4">Technical</h3>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-indigo-400"></i> HTML5 & CSS3</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-indigo-400"></i> JavaScript & Tailwind CSS</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-indigo-400"></i> Relational Databases (SQL)</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-indigo-400"></i> Git & GitHub Version Control</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-indigo-400"></i> UI/UX Wireframing & Design</li>
+                    </ul>
+                </div>
+
+                <!-- Category 2: Computer Applications -->
+                <div class="glass p-6 rounded-2xl border border-gray-800 hover:border-pink-500/50 transition tilt-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-12 h-12 rounded-xl bg-pink-500/10 text-pink-400 flex items-center justify-center text-xl mb-5">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-4">Computer Applications</h3>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-pink-400"></i> Microsoft Word (Documentation)</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-pink-400"></i> Microsoft Excel (Data & Analysis)</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-pink-400"></i> Microsoft PowerPoint (Decks)</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-pink-400"></i> Figma & Graphic Design Tools</li>
+                    </ul>
+                </div>
+
+                <!-- Category 3: Professional -->
+                <div class="glass p-6 rounded-2xl border border-gray-800 hover:border-cyan-500/50 transition tilt-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-xl mb-5">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-4">Professional</h3>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-cyan-400"></i> Clear Communication</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-cyan-400"></i> Analytical Problem-Solving</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-cyan-400"></i> Time & Task Organization</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-cyan-400"></i> Team Collaboration</li>
+                    </ul>
+                </div>
+
+                <!-- Category 4: Personal -->
+                <div class="glass p-6 rounded-2xl border border-gray-800 hover:border-emerald-500/50 transition tilt-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl mb-5">
+                        <i class="fas fa-sparkles"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-4">Personal</h3>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-emerald-400"></i> Creativity & Visual Thinking</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-emerald-400"></i> High Adaptability</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-emerald-400"></i> Continuous Self-Learning</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-emerald-400"></i> Attention to Detail</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 04. PROJECTS SECTION (FEATURED & UI/UX)    -->
+    <!-- ========================================== -->
+    <section id="projects" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16" data-aos="fade-up">
+                <div>
+                    <span class="text-indigo-400 font-display font-bold tracking-wider uppercase text-sm"> Selected Works</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Projects & UI/UX Case Studies</h2>
+                </div>
+                <p class="text-gray-400 text-sm max-w-md mt-4 md:mt-0">
+                    Showcasing university capstone software, dashboard interfaces, and graphic design explorations.
+                </p>
+            </div>
+
+            <!-- FEATURED PROJECT: STUDENT PORTAL SYSTEM -->
+            <div class="glass rounded-3xl overflow-hidden border border-indigo-500/30 mb-12" data-aos="fade-up">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    
+                    <!-- Left Project Screenshot / Dashboard Mockup -->
+                    <div class="lg:col-span-6 relative bg-gradient-to-br from-indigo-900/40 to-gray-900 p-6 sm:p-10 flex items-center justify-center">
+                        <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-white/10 group">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80" alt="Student Portal Dashboard UI" class="w-full h-auto object-cover transform group-hover:scale-105 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-gray-950 via-transparent to-transparent opacity-80"></div>
+                            <div class="absolute bottom-4 left-4 right-4 flex justify-between items-center">
+                                <span class="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-semibold">Dashboard UI Preview</span>
+                                <button onclick="openDemoModal()" class="px-4 py-2 rounded-xl bg-white/10 backdrop-blur-md hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-2 transition">
+                                    <i class="fas fa-play text-pink-400"></i> Watch Demo
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Case Study Details -->
+                    <div class="lg:col-span-6 p-8 sm:p-10 flex flex-col justify-between space-y-6">
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/10 text-pink-400 text-xs font-bold uppercase tracking-wider mb-3">
+                                <i class="fas fa-star"></i> Featured University Project
+                            </div>
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">Student Portal System</h3>
+                            <p class="text-gray-300 mt-3 text-sm sm:text-base leading-relaxed">
+                                A comprehensive web-based university platform designed to centralize student records, course registrations, and academic progress tracking.
+                            </p>
+
+                            <div class="mt-5 space-y-3 text-sm">
+                                <div class="p-3.5 rounded-xl bg-gray-900/80 border border-gray-800">
+                                    <span class="text-indigo-400 font-semibold block mb-1">The Problem It Solves:</span>
+                                    <p class="text-gray-400">Eliminates fragmented paper records and manual administrative delays by providing students and faculty with real-time access to grades, schedules, and announcements in one unified dashboard.</p>
+                                </div>
+
+                                <div>
+                                    <span class="text-white font-semibold block mb-2">Main Features:</span>
+                                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-gray-400 text-xs">
+                                        <li><i class="fas fa-check text-emerald-400 mr-1.5"></i> Role-Based Student & Admin Login</li>
+                                        <li><i class="fas fa-check text-emerald-400 mr-1.5"></i> Interactive GPA & Grade Analytics</li>
+                                        <li><i class="fas fa-check text-emerald-400 mr-1.5"></i> Course Enrollment & Timetables</li>
+                                        <li><i class="fas fa-check text-emerald-400 mr-1.5"></i> Digital Noticeboard & Messaging</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tech Stack & Links -->
+                        <div class="pt-4 border-t border-gray-800 flex flex-wrap items-center justify-between gap-4">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-md bg-gray-800 text-gray-300 text-xs font-medium">HTML5 / CSS3</span>
+                                <span class="px-3 py-1 rounded-md bg-gray-800 text-gray-300 text-xs font-medium">JavaScript</span>
+                                <span class="px-3 py-1 rounded-md bg-gray-800 text-gray-300 text-xs font-medium">SQL Database</span>
+                                <span class="px-3 py-1 rounded-md bg-gray-800 text-gray-300 text-xs font-medium">UI/UX Design</span>
+                            </div>
+
+                            <div class="flex items-center gap-3">
+                                <a href="https://github.com" target="_blank" class="px-4 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-white text-xs font-semibold flex items-center gap-2 transition">
+                                    <i class="fab fa-github text-base"></i> GitHub Repo
+                                </a>
+                                <button onclick="openDemoModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold flex items-center gap-2 transition">
+                                    <i class="fas fa-video"></i> Demo Video
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- SECONDARY UI/UX & GRAPHIC DESIGN PROJECTS GRID -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Project 2: UI/UX Mobile App Design -->
+                <div class="glass rounded-3xl overflow-hidden border border-gray-800 group tilt-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=800&q=80" alt="UI/UX Mobile Design Wireframes" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full glass text-xs font-semibold text-pink-300">UI/UX Case Study</span>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <h3 class="font-display text-xl font-bold text-white">FinTrack — Personal Budget Mobile UI/UX</h3>
+                        <p class="text-gray-400 text-sm">A clean, user-friendly mobile interface designed to help university students track daily expenses and savings goals effortlessly.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded bg-gray-800 text-xs text-gray-300">Figma</span>
+                            <span class="px-2.5 py-1 rounded bg-gray-800 text-xs text-gray-300">User Research</span>
+                            <span class="px-2.5 py-1 rounded bg-gray-800 text-xs text-gray-300">Prototyping</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Graphic Design & Brand Visuals -->
+                <div class="glass rounded-3xl overflow-hidden border border-gray-800 group tilt-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=800&q=80" alt="Graphic Design Visual Identity" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full glass text-xs font-semibold text-cyan-300">Graphic Design</span>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <h3 class="font-display text-xl font-bold text-white">Brand Identity & Digital Poster Collection</h3>
+                        <p class="text-gray-400 text-sm">A curated collection of modern typography, event posters, and visual identity concepts crafted with bold color theory and vector illustrations.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded bg-gray-800 text-xs text-gray-300">Visual Design</span>
+                            <span class="px-2.5 py-1 rounded bg-gray-800 text-xs text-gray-300">Typography</span>
+                            <span class="px-2.5 py-1 rounded bg-gray-800 text-xs text-gray-300">Vector Art</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 05. EDUCATION & CERTIFICATES (FRAMEBLOX)   -->
+    <!-- ========================================== -->
+    <section id="education" class="py-24 px-6 bg-[#0B101D]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up">
+                <span class="text-indigo-400 font-display font-bold tracking-wider uppercase text-sm">Academic Foundation</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Education & Certificates</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- Degree Card -->
+                <div class="glass p-8 rounded-3xl border border-indigo-500/20 relative overflow-hidden" data-aos="fade-right">
+                    <div class="flex items-start justify-between">
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center text-2xl">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 text-xs font-semibold">Graduate</span>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-white mt-6">Bachelor of Science in Computer Science</h3>
+                    <p class="text-indigo-400 font-medium text-sm mt-1">University of Hargeisa</p>
+                    <p class="text-gray-400 text-sm mt-4 leading-relaxed">
+                        Completed comprehensive coursework in Data Structures, Database Management Systems, Software Engineering, Web Development, and Human-Computer Interaction.
+                    </p>
+                </div>
+
+                <!-- Certificates & Training List -->
+                <div class="space-y-4" data-aos="fade-left">
+                    <div class="glass p-5 rounded-2xl border border-gray-800 flex items-center gap-4 hover:border-pink-500/40 transition">
+                        <div class="w-12 h-12 rounded-xl bg-pink-500/10 text-pink-400 flex items-center justify-center text-xl shrink-0">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white">UI/UX Design & Prototyping Fundamentals</h4>
+                            <p class="text-xs text-gray-400 mt-0.5">User-Centered Design, Wireframing, and Interactive Interfaces</p>
+                        </div>
+                    </div>
+
+                    <div class="glass p-5 rounded-2xl border border-gray-800 flex items-center gap-4 hover:border-cyan-500/40 transition">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-xl shrink-0">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white">Modern Web Development (HTML5, CSS3 & JS)</h4>
+                            <p class="text-xs text-gray-400 mt-0.5">Responsive Layouts, Git/GitHub Workflows, and Frontend Architecture</p>
+                        </div>
+                    </div>
+
+                    <div class="glass p-5 rounded-2xl border border-gray-800 flex items-center gap-4 hover:border-emerald-500/40 transition">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl shrink-0">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white">Business Productivity & Microsoft Office Suite</h4>
+                            <p class="text-xs text-gray-400 mt-0.5">Advanced Excel Data Modeling, Professional Documentation & Presentations</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 06. ACHIEVEMENTS SECTION                   -->
+    <!-- ========================================== -->
+    <section id="achievements" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up">
+                <span class="text-indigo-400 font-display font-bold tracking-wider uppercase text-sm">Milestones</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Achievements & Activities</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Milestone 1 -->
+                <div class="glass p-7 rounded-3xl border border-gray-800 relative overflow-hidden group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-4xl text-indigo-500/30 font-display font-bold absolute top-4 right-6">01</div>
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-white">Capstone Project Excellence</h3>
+                    <p class="text-gray-400 text-sm mt-2 leading-relaxed">
+                        Successfully designed, developed, and presented the Student Portal System, receiving strong faculty commendation for usability and database structure.
+                    </p>
+                </div>
+
+                <!-- Milestone 2 -->
+                <div class="glass p-7 rounded-3xl border border-gray-800 relative overflow-hidden group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-4xl text-pink-500/30 font-display font-bold absolute top-4 right-6">02</div>
+                    <div class="w-12 h-12 rounded-xl bg-pink-500/10 text-pink-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-white">Tech & Design Community Contributor</h3>
+                    <p class="text-gray-400 text-sm mt-2 leading-relaxed">
+                        Actively participated in university tech workshops, peer coding sessions, and collaborative UI/UX design critiques.
+                    </p>
+                </div>
+
+                <!-- Milestone 3 -->
+                <div class="glass p-7 rounded-3xl border border-gray-800 relative overflow-hidden group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-4xl text-cyan-500/30 font-display font-bold absolute top-4 right-6">03</div>
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-white">Continuous Personal Development</h3>
+                    <p class="text-gray-400 text-sm mt-2 leading-relaxed">
+                        Maintained a consistent self-study track bridging software development, visual communication, and modern business workflows.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 07. CONTACT & FOOTER SECTION               -->
+    <!-- ========================================== -->
+    <footer id="contact" class="pt-24 pb-12 px-6 bg-[#060911] border-t border-gray-900 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-gray-800">
+                
+                <!-- Left CTA -->
+                <div class="lg:col-span-6 space-y-6" data-aos="fade-right">
+                    <span class="text-indigo-400 font-display font-bold tracking-wider uppercase text-sm">Get In Touch</span>
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold text-white leading-tight">
+                        Let's build something <span class="gradient-text">meaningful</span> together.
+                    </h2>
+                    <p class="text-gray-400 text-base max-w-md">
+                        Whether you have an entry-level opportunity, a UI/UX project, or simply want to connect and exchange ideas, my inbox is always open.
+                    </p>
+
+                    <!-- Direct Contact Pills -->
+                    <div class="space-y-3 pt-2">
+                        <a href="mailto:hafsaabdisamed90@gmail.com" class="flex items-center gap-3 text-gray-300 hover:text-white transition">
+                            <!-- <span class="w-10 h-10 rounded-xl glass flex items-center justify-center text-indigo-400"><i class="fas fa-envelope"></i></span>
+                            <span>hafsaabdisamed90@gmail.com</span> -->
+                        </a>
+                        <div class="flex items-center gap-4 pt-2">
+                            <a href="https://linkedin.com" target="_blank" class="px-5 py-2.5 rounded-xl glass hover:bg-indigo-600/20 hover:border-indigo-500 text-sm font-semibold text-white flex items-center gap-2 transition">
+                                <i class="fab fa-linkedin text-indigo-400"></i> LinkedIn
+                            </a>
+                            <a href="https://github.com/xafsaisak69-afk" target="_blank" class="px-5 py-2.5 rounded-xl glass hover:bg-pink-600/20 hover:border-pink-500 text-sm font-semibold text-white flex items-center gap-2 transition">
+                                <i class="fab fa-github text-pink-400"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            
+
+                <!-- Right Interactive Contact Form -->
+                <div class="lg:col-span-6" data-aos="fade-left">
+                    <form id="contact-form" class="glass p-8 rounded-3xl border border-gray-800 space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-400 uppercase mb-2">Your Name</label>
+                                <input type="text" required placeholder="Jane Doe" class="w-full px-4 py-3 rounded-xl bg-gray-900/90 border border-gray-700 text-white text-sm focus:outline-none focus:border-indigo-500 transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-400 uppercase mb-2">Email Address</label>
+                                <input type="email" required placeholder="jane@example.com" class="w-full px-4 py-3 rounded-xl bg-gray-900/90 border border-gray-700 text-white text-sm focus:outline-none focus:border-indigo-500 transition">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 uppercase mb-2">Message</label>
+                            <textarea rows="4" required placeholder="Tell me about your project or opportunity..." class="w-full px-4 py-3 rounded-xl bg-gray-900/90 border border-gray-700 text-white text-sm focus:outline-none focus:border-indigo-500 transition"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white font-semibold shadow-lg shadow-indigo-500/25 transition">
+                            Send Message <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                        <p id="form-feedback" class="hidden text-center text-sm text-emerald-400 font-medium pt-2">
+                            Thank you! Your message has been sent to Hafsa.
+                        </p>
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- Bottom Copyright Bar -->
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-4">
+                <p>© 2026 Hafsa. Designed & Built with HTML5, CSS3, Tailwind CSS & JavaScript.</p>
+                <a href="#home" class="text-gray-400 hover:text-white flex items-center gap-2 transition">
+                    Back to Top <i class="fas fa-arrow-up"></i>
+                </a>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- DEMO VIDEO MODAL FOR STUDENT PORTAL -->
+    <div id="demo-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass max-w-2xl w-full rounded-3xl p-6 border border-indigo-500/30 relative">
+            <button onclick="closeDemoModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gray-800 hover:bg-gray-700 text-white flex items-center justify-center">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Student Portal System — Walkthrough</h3>
+            <p class="text-xs text-gray-400 mb-4">Interactive preview of the student dashboard, course registration, and grade tracking modules.</p>
+            <div class="aspect-video rounded-2xl bg-gray-900 border border-gray-800 flex flex-col items-center justify-center text-center p-6">
+                <div class="w-16 h-16 rounded-full bg-indigo-600/20 text-indigo-400 flex items-center justify-center text-2xl mb-3 animate-pulse">
+                    <i class="fas fa-play"></i>
+                </div>
+                <p class="text-sm font-semibold text-white">Demo Video Placeholder</p>
+                <p class="text-xs text-gray-400 max-w-sm mt-1">Replace this container with your local `.mp4` screen recording or YouTube/Loom embed link.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- AOS Animation Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Custom Interactive JavaScript -->
+    <script>
+        // Initialize Scroll Animations
+        AOS.init({
+            once: true,
+            offset: 80,
+            duration: 800
+        });
+
+        // Mobile Navigation Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Dynamic Typewriter Effect on Home Section
+        const roles = [
+            "Computer Science Graduate.",
+            "UI/UX & Graphic Designer.",
+            "Creative Problem Solver.",
+            "Continuous Learner."
+        ];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typewriterEl = document.getElementById('typewriter');
+
+        function typeEffect() {
+            const currentRole = roles[roleIndex];
+            if (isDeleting) {
+                typewriterEl.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typewriterEl.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 45 : 90;
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                speed = 1800;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                speed = 400;
+            }
+
+            setTimeout(typeEffect, speed);
+        }
+        document.addEventListener('DOMContentLoaded', typeEffect);
+
+        // Ambient Cursor Glow Movement
+        const cursorGlow = document.getElementById('cursor-glow');
+        document.addEventListener('mousemove', (e) => {
+            cursorGlow.style.left = e.clientX + 'px';
+            cursorGlow.style.top = e.clientY + 'px';
+        });
+
+        // Demo Video Modal Controls
+        function openDemoModal() {
+            document.getElementById('demo-modal').classList.remove('hidden');
+        }
+        function closeDemoModal() {
+            document.getElementById('demo-modal').classList.add('hidden');
+        }
+
+        // Contact Form Submission Feedback
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('form-feedback').classList.remove('hidden');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
